@@ -1,0 +1,6 @@
+warning_signal,threshold,human_passages,human_warnings,human_warning_rate
+raw_disagreement,0.6898935660221293,98,4,0.04081632653061224
+aligned_disagreement,0.6176480839927854,98,4,0.04081632653061224
+binary_disagreement,1.0,98,0,0.0
+radar_uncertainty,0.6385344862937926,98,4,0.04081632653061224
+fastdetect_uncertainty,0.9443374237667046,98,4,0.04081632653061224
