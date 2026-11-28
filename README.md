@@ -1,111 +1,58 @@
-# AI-Text Detector Robustness Under Adversarial Paraphrasing
 
-## 1. Project Overview
+## Project Progress and Work Division
 
-**Research question:** Can disagreement between two AI-text detectors serve as an early-warning signal for AI-generated text that becomes difficult to detect after adversarial paraphrasing?
+### Member 1 – Completed: Dataset, Detector Inference and Baseline Evaluation
 
-We evaluate two existing detectors:
+Prepared and validated the RAID dataset containing **896 records**:
 
-- **RADAR:** A supervised AI-text detector trained with adversarial learning to improve paraphrase robustness.
-- **Fast-DetectGPT:** A zero-shot detector based on conditional probability curvature.
+- 300 human-written passages
+- 298 original AI passages
+- 298 matched paraphrased AI passages
 
-Our goal is not to build another detector. We aim to develop and evaluate a disagreement-based diagnostic framework for identifying potential detection failures.
+Implemented and evaluated both detectors using a 512-token input limit.
 
-## 2. Dataset Preparation — Completed
+**Baseline Results**
 
-**Dataset:** [RAID — Hugging Face](https://huggingface.co/datasets/liamdugan/raid)
+| Metric | RADAR | Fast-DetectGPT |
+|---|---:|---:|
+| Accuracy | 67.52% | 87.17% |
+| Precision | 97.21% | 94.13% |
+| Recall | 52.68% | 86.07% |
+| F1-score | 68.34% | 89.92% |
+| AUROC | 0.8789 | 0.9323 |
 
-We extracted and cleaned a sample from the RAID training split.
+**Paired Analysis**
 
-| Text category | Records |
-|---|---:|
-| Original AI | 298 |
-| Paraphrased AI | 298 |
-| Human | 300 |
-| **Total** | **896** |
+- RADAR: 56 original-detected → paraphrased-missed cases.
+- Fast-DetectGPT: 40 original-detected → paraphrased-missed cases.
+- Combined detector predictions agree on 596 records and disagree on 300 records (33.48%).
 
-Dataset characteristics:
-- 298 matched original/paraphrase pairs.
-- 11 AI generator models.
-- 8 English text domains.
-- Each paraphrase is linked to its original using `pair_id`.
-- `source_id` identifies the underlying human source.
+**Completed Output Files** (`data/processed/`)
 
-### Main dataset
+| File | Description |
+|---|---|
+| `radar_predictions.csv` | RADAR predictions and scores |
+| `radar_paired_results.csv` | RADAR paired analysis |
+| `fastdetect_predictions.csv` | Fast-DetectGPT predictions and scores |
+| `fastdetect_paired_results.csv` | Fast-DetectGPT paired analysis |
+| `detector_comparison_predictions.csv` | Combined detector predictions |
+| `detector_baseline_comparison.csv` | Baseline metrics |
+| `detector_comparison_paired_results.csv` | Combined paired results |
 
-`data/processed/raid_sample_clean.csv`
+**Reproducibility Notebook:** `notebooks/Fast_DetectGPT_Inference.ipynb`
 
-**Use this dataset for all experiments.** Do not independently download, resample, or modify it.
+---
 
-Other useful files:
-- `data/processed/sampling_manifest.json` — sampling information.
-- `configs/dataset_config.yaml` — dataset configuration.
-- `reports/pair_length_analysis.csv` — original vs. paraphrase length analysis.
-- `reports/domain_length_summary.csv` — domain-level length analysis.
+### Member 2 – Remaining Work: Disagreement Framework and Feature-Drift Analysis
 
-## 3. Proposed Research Contributions
+1. **Score alignment and disagreement:** Examine both detector score distributions, calibrate/align their scores, and develop a normalized disagreement measure.
+2. **Failure prediction:** Test whether disagreement identifies paraphrased AI passages that detectors misclassify as human.
+3. **Warning threshold:** Establish a threshold using human calibration data and evaluate false alarms on separate held-out human passages.
+4. **Feature drift:** Compare original and paraphrased AI text using perplexity, sentence length, burstiness, POS distributions, and semantic similarity.
+5. **Final evaluation:** Analyze results and assess whether disagreement provides useful early-warning information.
 
-1. **Detector disagreement:** Investigate whether disagreement between RADAR and Fast-DetectGPT increases on paraphrased AI text and predicts detection failures.
-2. **Failure analysis:** Examine vulnerabilities across AI models, domains, and text lengths.
-3. **Warning mechanism:** Investigate whether a calibrated disagreement threshold can identify vulnerable AI passages while controlling false alarms on human text.
+**How to Start:** Pull the latest `main` branch from GitHub and load `detector_comparison_predictions.csv` and `detector_comparison_paired_results.csv` using pandas. Start by examining score distributions and planning score calibration before developing the disagreement metric.
 
-These are hypotheses to evaluate, not predetermined results.
+---
 
-## 4. Experimental Workflow
-
-1. Prepare source-aware calibration and evaluation splits.
-2. Run RADAR on all selected passages.
-3. Run Fast-DetectGPT on the same passages.
-4. Compare individual detector performance on original and paraphrased AI text.
-5. Align detector score directions and scales.
-6. Calculate a disagreement score.
-7. Evaluate whether disagreement predicts detection failures.
-8. Analyze false alarms on human text and performance across different domains and models.
-
-**Important:** Save predictions and continuous scores for every `record_id`, not just binary labels. We need the scores for disagreement analysis.
-
-## 5. Immediate Task: RADAR / Fast-DetectGPT Research and Setup
-
-Please start by investigating the two detectors, focusing on:
-
-- Official GitHub repositories and model checkpoints.
-- Installation requirements and dependencies.
-- How to run inference on our own text passages.
-- What outputs each detector provides (probability, score, or binary prediction).
-- Which score direction indicates AI-generated text.
-- GPU and computational requirements.
-- Any input length limitations or preprocessing requirements.
-
-### Expected deliverable
-
-Create a short document or update the project README with:
-
-| Item | RADAR | Fast-DetectGPT |
-|---|---|---|
-| GitHub repository | | |
-| Model/checkpoint | | |
-| Installation requirements | | |
-| Input format | | |
-| Output score | | |
-| Score interpretation | | |
-| GPU requirements | | |
-| Inference instructions | | |
-
-**Priority:** Determine whether both detectors can be run on our 896-record dataset and identify any setup conflicts before implementation.
-
-Do not start changing the dataset or implementing the disagreement formula yet. We first need to understand both detectors' outputs so we can design a valid comparison.
-
-## 6. Shared Experiment Output
-
-Eventually, each detector should produce a CSV containing:
-
-- `record_id`
-- `pair_id`
-- `source_id`
-- `text_type`
-- `model`
-- `domain`
-- `prediction`
-- `score`
-
-These outputs will be merged for the disagreement and robustness analysis.
+**Project Status:** Dataset preparation, both detector inference pipelines, baseline evaluation, paired analysis, and combined prediction exports are complete. Member 2 is responsible for the remaining disagreement, failure-prediction, calibration, and feature-drift analysis.
