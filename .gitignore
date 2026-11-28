@@ -16,6 +16,11 @@ data/processed/*
 !data/processed/sampling_manifest.json
 !data/processed/radar_predictions.csv
 !data/processed/radar_paired_results.csv
+!data/processed/fastdetect_predictions.csv
+!data/processed/fastdetect_paired_results.csv
+!data/processed/detector_comparison_predictions.csv
+!data/processed/detector_baseline_comparison.csv
+!data/processed/detector_comparison_paired_results.csv
 
 # Raw and intermediate data
 data/raw/
