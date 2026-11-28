@@ -1,0 +1,22 @@
+# Python virtual environments
+.venv/
+.venv311/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Ignore processed outputs by default
+data/processed/*
+!data/processed/raid_sample_clean.csv
+!data/processed/sampling_manifest.json
+!data/processed/radar_predictions.csv
+!data/processed/radar_paired_results.csv
+
+# Raw and intermediate data
+data/raw/
+data/interim/
