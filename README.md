@@ -1,58 +1,128 @@
 
-## Project Progress and Work Division
+# Running the Project
+## Run the Streamlit Application
 
-### Member 1 – Completed: Dataset, Detector Inference and Baseline Evaluation
+Install Streamlit if required:
 
-Prepared and validated the RAID dataset containing **896 records**:
+```bash
+pip install streamlit
+```
 
-- 300 human-written passages
-- 298 original AI passages
-- 298 matched paraphrased AI passages
+Launch the application:
 
-Implemented and evaluated both detectors using a 512-token input limit.
+```bash
+streamlit run app.py --server.address 0.0.0.0
+```
 
-**Baseline Results**
+## 1. Clone the Repository
 
-| Metric | RADAR | Fast-DetectGPT |
-|---|---:|---:|
-| Accuracy | 67.52% | 87.17% |
-| Precision | 97.21% | 94.13% |
-| Recall | 52.68% | 86.07% |
-| F1-score | 68.34% | 89.92% |
-| AUROC | 0.8789 | 0.9323 |
+```bash
+git clone https://github.com/dhwani-patel-22/ai-text-detector-robustness.git
+cd ai-text-detector-robustness
+```
 
-**Paired Analysis**
+## 2. Set Up the Environment
 
-- RADAR: 56 original-detected → paraphrased-missed cases.
-- Fast-DetectGPT: 40 original-detected → paraphrased-missed cases.
-- Combined detector predictions agree on 596 records and disagree on 300 records (33.48%).
+Create and activate a virtual environment:
 
-**Completed Output Files** (`data/processed/`)
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
 
-| File | Description |
-|---|---|
-| `radar_predictions.csv` | RADAR predictions and scores |
-| `radar_paired_results.csv` | RADAR paired analysis |
-| `fastdetect_predictions.csv` | Fast-DetectGPT predictions and scores |
-| `fastdetect_paired_results.csv` | Fast-DetectGPT paired analysis |
-| `detector_comparison_predictions.csv` | Combined detector predictions |
-| `detector_baseline_comparison.csv` | Baseline metrics |
-| `detector_comparison_paired_results.csv` | Combined paired results |
+Install the required dependencies:
 
-**Reproducibility Notebook:** `notebooks/Fast_DetectGPT_Inference.ipynb`
+```bash
+pip install -r requirements.txt
+```
 
----
+## 3. Generate Detector Predictions
 
-### Member 2 – Remaining Work: Disagreement Framework and Feature-Drift Analysis
+Run the following commands from the project root directory.
 
-1. **Score alignment and disagreement:** Examine both detector score distributions, calibrate/align their scores, and develop a normalized disagreement measure.
-2. **Failure prediction:** Test whether disagreement identifies paraphrased AI passages that detectors misclassify as human.
-3. **Warning threshold:** Establish a threshold using human calibration data and evaluate false alarms on separate held-out human passages.
-4. **Feature drift:** Compare original and paraphrased AI text using perplexity, sentence length, burstiness, POS distributions, and semantic similarity.
-5. **Final evaluation:** Analyze results and assess whether disagreement provides useful early-warning information.
+### RADAR Predictions
 
-**How to Start:** Pull the latest `main` branch from GitHub and load `detector_comparison_predictions.csv` and `detector_comparison_paired_results.csv` using pandas. Start by examining score distributions and planning score calibration before developing the disagreement metric.
+```bash
+python src/radar_inference.py
+```
 
----
+### Fast-DetectGPT Predictions
 
-**Project Status:** Dataset preparation, both detector inference pipelines, baseline evaluation, paired analysis, and combined prediction exports are complete. Member 2 is responsible for the remaining disagreement, failure-prediction, calibration, and feature-drift analysis.
+```bash
+python src/fastdetect_inference.py
+```
+
+## 4. Generate Detector Comparison Results
+
+Start Jupyter Notebook:
+
+```bash
+jupyter notebook
+```
+
+Open the relevant comparison notebook in the `notebooks/` directory and run all cells to generate the combined detector evaluation results.
+
+## 5. Reliability Evaluation
+
+The reliability analysis includes:
+
+- Detector score calibration
+- Failure prediction
+- Warning threshold selection
+- Warning effectiveness evaluation
+- Paraphrase discrimination
+- Detection transition analysis
+- Induced failure analysis
+- Feature-failure associations
+
+Run the corresponding evaluation notebook or script in the project repository to reproduce these results.
+
+## 6. Run the Streamlit Application
+
+Install Streamlit if required:
+
+```bash
+pip install streamlit
+```
+
+Launch the application:
+
+```bash
+streamlit run app.py --server.address 0.0.0.0
+```
+
+### Access the Application in GitHub Codespaces
+
+1. Open the **Ports** tab in Codespaces.
+2. Locate port `8501`.
+3. Click **Open in Browser**.
+
+The application contains three sections:
+
+- **Passage Assessment:** Enter RADAR and Fast-DetectGPT scores to calculate disagreement and receive a reliability warning.
+- **Research Evaluation:** Explore held-out failure-prediction performance, warning effectiveness, and confidence intervals.
+- **Research Findings:** Examine detector transitions, paraphrasing-induced failures, and feature associations.
+
+## 7. Run Locally
+
+```bash
+streamlit run app.py
+```
+
+Open the application at:
+
+```text
+http://localhost:8501
+```
+
+## 8. Stop the Application
+
+Press `Ctrl + C` in the terminal.
+
+## Important Notes
+
+- Execute commands from the repository root directory.
+- Ensure the required datasets and processed result CSV files are available before running the evaluation application.
+- The Streamlit application uses previously generated detector predictions and research results.
+- The current prototype accepts detector scores as inputs. It does not directly execute RADAR or Fast-DetectGPT inference on pasted text.
+- The reliability warning indicates that a prediction may require human review; it does not determine whether a passage is AI-generated.
