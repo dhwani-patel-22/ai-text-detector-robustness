@@ -126,3 +126,12 @@ Press `Ctrl + C` in the terminal.
 - The Streamlit application uses previously generated detector predictions and research results.
 - The current prototype accepts detector scores as inputs. It does not directly execute RADAR or Fast-DetectGPT inference on pasted text.
 - The reliability warning indicates that a prediction may require human review; it does not determine whether a passage is AI-generated.
+
+## Use of AI tools
+AI tools, including ChatGPT, were used as development assistants during the implementation of some Python scripts. Their assistance included:
+
+- Supporting the development and refinement of Python code.
+- Helping identify and debug coding errors.
+- Suggesting improvements to code readability and organization.
+
+All AI-assisted code was reviewed, adapted, and tested by the project team. AI tools were not used as a substitute for validating experimental results.
